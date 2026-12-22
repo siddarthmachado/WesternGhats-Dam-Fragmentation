@@ -9,9 +9,9 @@ The `Scripts/` directory contains three analysis scripts (see the filenames in t
 
 | Script | Analysis | Outputs |
 |---|---|---|
-| 1. Descriptive statistics and trends | Counts of existing and proposed dams by flow direction; overlap with protected areas and other conservation areas; dam density per 100 km of river length | Dam trends lollipop plot |
-| 2. Basin fragmentation (CARFI) | Basin-level precipitation-weighted catchment area fragmentation index (CARFI), including small hydropower contributions | Basin CARFI comparisons and maps (Figures 4, 5, 7) |
-| 3. Dam density and fish richness | Increase in dam density from existing to future scenarios versus fish richness per 100 km of river length | Bubble plot (Figure 6) |
+| Script 1. Descriptive statistics and trends | Counts of existing and proposed dams by flow direction; overlap with protected areas and other conservation areas; dam density per 100 km of river length | Dam trends lollipop plot |
+| Script 2. Basin fragmentation (CARFI) | Basin-level precipitation-weighted catchment area fragmentation index (CARFI), including small hydropower contributions | Basin CARFI comparisons and maps (Figures 4, 5, 7) |
+| Script 3. Dam density and fish richness | Increase in dam density from existing to future scenarios versus fish richness per 100 km of river length | Bubble plot (Figure 6) |
 
 The scripts use standardized field names in the publication GeoPackage. They are intended to reproduce the analyses and figures, subject to the input and spatial-layer requirements below.
 
@@ -55,7 +55,7 @@ The basin CARFI map (Figure 5) requires basin polygons and a clipped river netwo
 ## Analytical definitions and caveats
 
 - The **existing** scenario includes dams classified as Existing (and Commissioned where specified in the relevant script); the **future** scenario includes existing plus proposed dams. Consult individual scripts for exact status handling.
-- Saddle dams and basins E9/E10 are excluded in the relevant analyses. Dams lacking a basin assignment cannot contribute to basin-level calculations.
+- Saddle dams were excluded in the relevant analyses. Dams lacking a basin assignment cannot contribute to basin-level calculations.
 - Dam density is expressed as dams per 100 km of river length. For the east/west trends comparison, both scenarios use the **same river-length denominator**, derived from basins containing existing or proposed dams. Basin-level density comparisons use each basin's river length.
 - CARFI is calculated as `100 * sum(catchment_area_km2 * catchment_map_mm) / (basin_area_km2 * basin_map_mm)` for the applicable dam subset. It can exceed 100 when upstream catchments overlap and should not be interpreted as unique basin area affected.
 - Conservation-area indicators are binary spatial classifications (`1` = inside/intersecting, `0` = outside).
